@@ -15,7 +15,7 @@
 
 	const slides: any = ref([])
 	const informationImageFields: any =
-		information.value.acf.information_image_field
+		information.value?.acf?.information_image_field
 
 	if (informationImageFields) {
 		informationImageFields.forEach((field: any) => {

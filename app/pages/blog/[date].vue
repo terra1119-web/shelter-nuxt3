@@ -2,26 +2,32 @@
 	const route = useRoute()
 	const blogs = await useSinglePost({ postType: 'blog' })
 
+	const currentBlog = blogs.value?.[0]
+	if (!currentBlog) {
+		throw createError({
+			statusCode: 404,
+			statusMessage: 'Blog Not Found',
+		})
+	}
+
 	useHead({
-		title: `${blogs.value[0].title.rendered} - ${useDateString({
-			date: blogs.value[0].date,
+		title: `${currentBlog.title.rendered} - ${useDateString({
+			date: currentBlog.date,
 			format: 'YYYY/MM/DD',
 		})} | SHeLTeR`,
 		meta: [
 			{
 				property: 'og:title',
-				content: `${blogs.value[0].title.rendered} - ${useDateString({
-					date: blogs.value[0].date,
+				content: `${currentBlog.title.rendered} - ${useDateString({
+					date: currentBlog.date,
 					format: 'YYYY/MM/DD',
 				})} | SHeLTeR`,
 			},
 			{
 				property: 'og:image',
 				content: `${
-					blogs.value[0]._embedded
-						? blogs.value[0]._embedded['wp:featuredmedia'][0]
-								.source_url
-						: '/images/noimage.gif'
+					currentBlog._embedded?.['wp:featuredmedia']?.[0]
+						?.source_url ?? '/images/noimage.gif'
 				}`,
 			},
 			{
@@ -38,7 +44,10 @@
 		:key="index"
 		class="pb-8 md:pb-10 md:max-w-5xl md:mx-auto"
 	>
-		<figure v-if="blog._embedded" class="mt-6 md:mt-10">
+		<figure
+			v-if="blog._embedded?.['wp:featuredmedia']?.[0]?.source_url"
+			class="mt-6 md:mt-10"
+		>
 			<img
 				:src="blog._embedded['wp:featuredmedia'][0].source_url"
 				class="w-full"

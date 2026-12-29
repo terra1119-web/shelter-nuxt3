@@ -4,30 +4,35 @@
 	const route = useRoute()
 
 	const perPage = 21
-	const totalCount = ref<string | null>(null)
-	const totalPages = ref(1)
-	const currentPage = ref(+route.params.page || 1)
+	const currentPage = ref(Number(route.params.page) || 1)
 
 	useHead({
 		title: `BLOG | SHeLTeR`,
 	})
 
-	const { data: blogs } = await useFetch<any>(`/blog`, {
-		key: `blog-${Date.now()}`,
-		baseURL: apiBase,
-		params: {
-			_embed: true,
-			status: 'publish',
-			per_page: perPage,
-			page: currentPage,
-		},
-		onResponse({ response }: { response: any }) {
-			totalCount.value = response.headers.get('x-wp-total')
-			totalPages.value = totalCount.value
-				? Math.ceil(+totalCount.value / perPage)
-				: 1
-		},
-	})
+	const { data: blogResponse } = await useAsyncData(
+		`blog-page-${currentPage.value}`,
+		async () => {
+			const response = await $fetch.raw<any[]>(`/blog`, {
+				baseURL: apiBase,
+				params: {
+					_embed: true,
+					status: 'publish',
+					per_page: perPage,
+					page: currentPage.value,
+				},
+			})
+			const totalHeader = response.headers.get('x-wp-total')
+			return {
+				items: response._data ?? [],
+				totalPages: totalHeader
+					? Math.ceil(+totalHeader / perPage)
+					: 1,
+			}
+		}
+	)
+	const blogs = computed(() => blogResponse.value?.items ?? [])
+	const totalPages = computed(() => blogResponse.value?.totalPages ?? 1)
 
 	const onClickPage = async (page: number) => {
 		if (currentPage.value === page) return
@@ -49,9 +54,8 @@
 	}
 
 	const getSourceUrl = (blog: any) => {
-		const sourceUrl: string = blog._embedded
-			? blog._embedded['wp:featuredmedia'][0]?.source_url
-			: ''
+		const sourceUrl: string =
+			blog._embedded?.['wp:featuredmedia']?.[0]?.source_url ?? ''
 		return sourceUrl
 	}
 

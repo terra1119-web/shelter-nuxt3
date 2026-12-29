@@ -3,27 +3,35 @@
 	const route = useRoute()
 	const schedules = await useSinglePost()
 
+	const currentSchedule = schedules.value?.[0]
+	if (!currentSchedule) {
+		throw createError({
+			statusCode: 404,
+			statusMessage: 'Schedule Not Found',
+		})
+	}
+
 	useHead({
-		title: `${schedules.value[0].title.rendered} - ${useDateString({
-			date: schedules.value[0].date,
+		title: `${currentSchedule.title.rendered} - ${useDateString({
+			date: currentSchedule.date,
 			format: 'YYYY/MM/DD',
 		})} | SHeLTeR`,
 		meta: [
 			{
 				property: 'og:title',
 				content: `${
-					schedules.value[0].title.rendered
+					currentSchedule.title.rendered
 				} - ${useDateString({
-					date: schedules.value[0].date,
+					date: currentSchedule.date,
 					format: 'YYYY/MM/DD',
 				})} | SHeLTeR`,
 			},
 			{
 				property: 'og:image',
 				content: `${
-					schedules.value[0]._embedded['wp:featuredmedia']
-						? schedules.value[0]._embedded['wp:featuredmedia'][0]
-								.source_url
+					currentSchedule._embedded?.['wp:featuredmedia']
+						? currentSchedule._embedded['wp:featuredmedia'][0]
+								?.source_url
 						: '/images/noimage.gif'
 				}`,
 			},
@@ -38,7 +46,7 @@
 		],
 	})
 
-	const partyProfileField: any[] = schedules.value[0]?.acf.party_profile_field
+	const partyProfileField: any[] = currentSchedule.acf?.party_profile_field
 	const mediaData: any[] = partyProfileField
 		? await Promise.all(
 				partyProfileField.map(async (profile: any) => {

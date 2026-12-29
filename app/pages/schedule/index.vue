@@ -118,10 +118,12 @@
 	])
 
 	const previousData = computed(() =>
-		schedules.value ? schedules.value[0].previous : null
+		schedules.value?.length ? schedules.value[0]?.previous ?? null : null
 	)
 	const nextData = computed(() =>
-		schedules.value ? schedules.value[schedules.value.length - 1].next : null
+		schedules.value?.length
+			? schedules.value[schedules.value.length - 1]?.next ?? null
+			: null
 	)
 
 	const onClickPrev = () => {
