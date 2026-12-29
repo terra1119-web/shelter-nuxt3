@@ -13,18 +13,33 @@ export default defineNuxtConfig({
 		'~/assets/css/tailwind.css',
 		'@fortawesome/fontawesome-svg-core/styles.css',
 	],
-	modules: ['@nuxtjs/tailwindcss', '@nuxtjs/google-fonts'],
-	googleFonts: {
-		families: {
-			'Roboto+Condensed': {
-				wght: [100, 300, 400],
-			},
-			Roboto: {
-				wght: [100, 400],
-			},
-		},
+	modules: ['@nuxtjs/tailwindcss', '@nuxt/fonts'],
+	tailwindcss: {
+		cssPath: '~/assets/css/tailwind.css',
 	},
-	plugins: ['@/plugins/fontawesome.ts'],
+	fonts: {
+		families: [
+			{
+				name: 'Roboto Condensed',
+				provider: 'google',
+				weights: [100, 300, 400],
+				styles: ['normal'],
+				fallbacks: [],
+			},
+			{
+				name: 'Roboto',
+				provider: 'google',
+				weights: [100, 400],
+				styles: ['normal'],
+				fallbacks: [],
+			},
+			{
+				name: 'YuGothic',
+				provider: 'none',
+			},
+		],
+	},
+	plugins: ['~/plugins/fontawesome.ts'],
 	build: {
 		transpile: ['@fortawesome/vue-fontawesome'],
 	},
@@ -81,8 +96,12 @@ export default defineNuxtConfig({
 			],
 		},
 	},
-	nitro: { prerender: { failOnError: false } },
-	generate: {
-		routes: ['/blog/page/2/', '/blog/page/3/', '/blog/page/4/'],
+	nitro: {
+		prerender: {
+			failOnError: false,
+			concurrency: 2,
+			interval: 150,
+			routes: ['/blog/page/2/', '/blog/page/3/', '/blog/page/4/'],
+		},
 	},
 })

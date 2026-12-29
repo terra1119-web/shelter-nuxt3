@@ -33,10 +33,10 @@ const colors = {
 /** @type {import('tailwindcss').Config} */
 module.exports = {
 	content: [
-		'./*.vue',
-		'./components/**/*.vue',
-		'./layouts/**/*.vue',
-		'./pages/**/*.vue',
+		'./app/*.vue',
+		'./app/components/**/*.vue',
+		'./app/layouts/**/*.vue',
+		'./app/pages/**/*.vue',
 	],
 	theme: {
 		extend: {

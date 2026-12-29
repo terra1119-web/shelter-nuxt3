@@ -19,8 +19,8 @@
 	])
 
 	const slides: any = ref([])
-	const topImageFields = schedules.value?.acf.top_image_field
-	topImageFields.forEach((field: any) => {
+	const topImageFields = schedules.value?.acf?.top_image_field
+	topImageFields?.forEach((field: any) => {
 		slides.value.push({
 			url: `/schedule/${useDateString({
 				date: field.top_image_field_date,
@@ -37,7 +37,7 @@
 
 	const topBannerImage = schedules.value?.acf?.top_banner_image
 	const topBannerUrl = schedules.value?.acf?.top_banner_url
-	const topStoreItems = schedules.value?.acf.store_item
+	const topStoreItems = schedules.value?.acf?.store_item
 
 	const onScheduleClick = () => {
 		navigateTo('/schedule/')
@@ -138,7 +138,7 @@
 						date: blog.date,
 						format: 'YYYYMMDD',
 					})}/`"
-					:image="blog._embedded['wp:featuredmedia'][0].source_url"
+					:image="blog._embedded?.['wp:featuredmedia']?.[0]?.source_url"
 					:title="blog.title.rendered"
 					:date="
 						useDateString({

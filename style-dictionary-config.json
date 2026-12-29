@@ -5,7 +5,7 @@
 			"transformGroup": "css",
 			"files": [
 				{
-					"destination": "assets/css/_variables.css",
+					"destination": "app/assets/css/_variables.css",
 					"format": "css/variables"
 				}
 			]
