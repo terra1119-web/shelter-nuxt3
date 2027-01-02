@@ -1,6 +1,14 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
 	compatibilityDate: '2025-12-28',
+	typescript: {
+		tsConfig: {
+			include: ['../tests/**/*'],
+		},
+		nodeTsConfig: {
+			include: ['../vitest.config.ts'],
+		},
+	},
 	runtimeConfig: {
 		public: {
 			apiBase: process.env.NUXT_WP_API_URL,
