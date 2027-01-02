@@ -1,7 +1,9 @@
 <script setup lang="ts">
+	import type { TitleTagName, TitleVariant } from '~/types/ui'
+
 	type Props = {
-		tagName: string
-		type: string
+		tagName?: TitleTagName
+		type?: TitleVariant
 	}
 
 	withDefaults(defineProps<Props>(), {

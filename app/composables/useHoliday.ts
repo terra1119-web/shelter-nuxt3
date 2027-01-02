@@ -1,6 +1,6 @@
 import dayjs from 'dayjs'
 
-const holidayData = [
+const HOLIDAY_DATES: ReadonlySet<string> = new Set([
 	'2024-01-01',
 	'2024-01-08',
 	'2024-02-11',
@@ -92,14 +92,13 @@ const holidayData = [
 	'2028-10-09',
 	'2028-11-03',
 	'2028-11-23',
-]
+])
 
-const isHoliday = (targetDate: string): boolean => {
+export const isJapaneseHoliday = (targetDate: string): boolean => {
 	const dateString = dayjs(targetDate).format('YYYY-MM-DD')
-	const isHoliday = holidayData.includes(dateString)
-	return isHoliday
+	return HOLIDAY_DATES.has(dateString)
 }
 
 export const useHoliday = ({ date }: { date: string }): boolean => {
-	return isHoliday(date)
+	return isJapaneseHoliday(date)
 }

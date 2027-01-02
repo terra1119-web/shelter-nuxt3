@@ -1,6 +1,14 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
 	compatibilityDate: '2025-12-28',
+	typescript: {
+		tsConfig: {
+			include: ['../tests/**/*'],
+		},
+		nodeTsConfig: {
+			include: ['../vitest.config.ts'],
+		},
+	},
 	runtimeConfig: {
 		public: {
 			apiBase: process.env.NUXT_WP_API_URL,
@@ -64,7 +72,7 @@ export default defineNuxtConfig({
 				{
 					name: 'description',
 					content:
-						'SHeLTeRは東京の西端、八王子で30年以上にに渡り営業している、純度の高い音質と美味しいお酒を提供しているDJバーです。ディスコ、クラブ、サロン、スタジオ、ラボ、など、様々な名称や既存のイメージに囚われない、常に革新的かつ居心地の良い自由な空間を目指しています。',
+						'SHeLTeRは東京の西端、八王子で30年以上に渡り営業している、純度の高い音質と美味しいお酒を提供しているDJバーです。ディスコ、クラブ、サロン、スタジオ、ラボ、など、様々な名称や既存のイメージに囚われない、常に革新的かつ居心地の良い自由な空間を目指しています。',
 				},
 				{
 					name: 'format-detection',
@@ -87,7 +95,7 @@ export default defineNuxtConfig({
 				{
 					property: 'og:description',
 					content:
-						'SHeLTeRは東京の西端、八王子で30年以上にに渡り営業している、純度の高い音質と美味しいお酒を提供しているDJバーです。ディスコ、クラブ、サロン、スタジオ、ラボ、など、様々な名称や既存のイメージに囚われない、常に革新的かつ居心地の良い自由な空間を目指しています。',
+						'SHeLTeRは東京の西端、八王子で30年以上に渡り営業している、純度の高い音質と美味しいお酒を提供しているDJバーです。ディスコ、クラブ、サロン、スタジオ、ラボ、など、様々な名称や既存のイメージに囚われない、常に革新的かつ居心地の良い自由な空間を目指しています。',
 				},
 				{
 					property: 'og:url',

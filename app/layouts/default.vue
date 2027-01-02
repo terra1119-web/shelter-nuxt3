@@ -1,8 +1,12 @@
+<script setup lang="ts">
+	const isMenuOpen = useMenuOpen()
+</script>
+
 <template>
 	<Html lang="ja" />
 	<Body
 		:class="[
-			useMenuOpen ? 'overflow-hidden' : '',
+			isMenuOpen ? 'overflow-hidden' : '',
 			'text-text-primary',
 			'bg-background',
 			'relative',

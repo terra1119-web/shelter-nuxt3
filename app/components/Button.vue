@@ -1,8 +1,10 @@
 <script setup lang="ts">
+	import type { ButtonVariant } from '~/types/ui'
+
 	type Props = {
 		iconLeft?: string
 		iconRight?: string
-		type?: string
+		type?: ButtonVariant
 		disabled?: boolean
 	}
 

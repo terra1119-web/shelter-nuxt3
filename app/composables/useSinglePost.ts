@@ -1,30 +1,23 @@
-import dayjs from 'dayjs'
+import type { WpSchedulePost } from '~/types/wordpress'
+import { getSingleDayDateRange } from '~/utils/date'
 
-export const useSinglePost = async (
+export const useSinglePost = async <T = WpSchedulePost>(
 	{ postType }: { postType: string } = { postType: 'posts' }
 ) => {
 	const config = useRuntimeConfig()
 	const apiBase = config.public.apiBase
 	const route = useRoute()
-	const paramsDateString: string = route.params.date as string
-	const year: number = dayjs(paramsDateString).year()
-	const month: number = dayjs(paramsDateString).month() + 1
-	const date: number = dayjs(paramsDateString).date()
-	const afterDateString: string = dayjs(`${year}/${month}/${date}`).format(
-		'YYYY-MM-DDTHH:mm:ss'
-	)
-	const beforeDateString = `${dayjs(`${year}/${month}/${date}`).format(
-		'YYYY-MM-DD'
-	)}T23:59:59`
+	const paramsDateString = route.params.date as string
+	const { after, before } = getSingleDayDateRange(paramsDateString)
 
-	const { data } = await useFetch<any>(`/${postType}`, {
+	const { data } = await useFetch<T[]>(`/${postType}`, {
 		baseURL: apiBase,
 		params: {
 			_embed: true,
 			orderby: 'date',
 			order: 'asc',
-			before: beforeDateString,
-			after: afterDateString,
+			before,
+			after,
 		},
 	})
 

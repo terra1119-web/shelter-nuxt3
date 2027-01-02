@@ -1,7 +1,9 @@
 <script setup lang="ts">
+	import type { WpSchedulePost } from '~/types/wordpress'
+	import { decodeHtmlEntities, getFeaturedMediaUrl } from '~/utils/wordpress'
+
 	const router = useRouter()
-	const route = useRoute()
-	const schedules = await useSinglePost()
+	const schedules = await useSinglePost<WpSchedulePost>()
 
 	const currentSchedule = schedules.value?.[0]
 	if (!currentSchedule) {
@@ -11,80 +13,22 @@
 		})
 	}
 
-	useHead({
-		title: `${currentSchedule.title.rendered} - ${useDateString({
-			date: currentSchedule.date,
-			format: 'YYYY/MM/DD',
-		})} | SHeLTeR`,
-		meta: [
-			{
-				property: 'og:title',
-				content: `${
-					currentSchedule.title.rendered
-				} - ${useDateString({
-					date: currentSchedule.date,
-					format: 'YYYY/MM/DD',
-				})} | SHeLTeR`,
-			},
-			{
-				property: 'og:image',
-				content: `${
-					currentSchedule._embedded?.['wp:featuredmedia']
-						? currentSchedule._embedded['wp:featuredmedia'][0]
-								?.source_url
-						: '/images/noimage.gif'
-				}`,
-			},
-			{
-				property: 'og:url',
-				content: `https://www.at-shelter.com${route.path}`,
-			},
-			{
-				name: 'robots',
-				content: 'noindex',
-			},
-		],
-	})
+	usePostHead(currentSchedule, { noindex: true })
 
-	const partyProfileField: any[] = currentSchedule.acf?.party_profile_field
-	const mediaData: any[] = partyProfileField
-		? await Promise.all(
-				partyProfileField.map(async (profile: any) => {
-					const image: any = await useMedia(profile.pofile_image)
-					const descriptionRegExp =
-						// eslint-disable-next-line
-						/^<p class\=\"attachment\">.*<\/p>/
+	const mediaData = await useScheduleProfiles(
+		currentSchedule.acf?.party_profile_field
+	)
 
-					const imageUrl: string = image.value
-						? image.value.source_url
-						: ''
-					const title: string = image.value
-						? image.value.title.rendered
-						: ''
-					const description: string = image.value
-						? image.value.description.rendered.replace(
-								descriptionRegExp,
-								''
-						  )
-						: ''
-
-					const obj = {
-						image: imageUrl,
-						title,
-						description,
-					}
-					return obj
-				})
-		  )
-		: []
-
-	const onClick = (date: string) => {
-		router.push(
+	const onClick = async (date: string) => {
+		await router.push(
 			`/schedule/${useDateString({
 				date,
 				format: 'YYYYMMDD',
 			})}/`
 		)
+		if (import.meta.client) {
+			window.scrollTo(0, 0)
+		}
 	}
 </script>
 
@@ -94,12 +38,7 @@
 			class="bg-none w-full md:blur-xl md:opacity-30 md:absolute md:top-0 md:left-0 md:min-h-full"
 			:style="[
 				{
-					'background-image': `url(${
-						schedule._embedded['wp:featuredmedia']
-							? schedule._embedded['wp:featuredmedia'][0]
-									.source_url
-							: ''
-					})`,
+					'background-image': `url(${getFeaturedMediaUrl(schedule)})`,
 					'background-repeat': 'no-repeat',
 					'background-size': 'contain',
 				},
@@ -107,13 +46,12 @@
 		/>
 
 		<div class="relative pb-8 md:pb-12 max-w-5xl md:mx-auto z-[10]">
-			<figure
-				v-if="schedule._embedded['wp:featuredmedia']"
-				class="mt-6 md:mt-10"
-			>
+			<figure v-if="getFeaturedMediaUrl(schedule)" class="mt-6 md:mt-10">
 				<img
-					:src="schedule._embedded['wp:featuredmedia'][0].source_url"
-					:alt="`${schedule.title.rendered} : ${useDateString({
+					:src="getFeaturedMediaUrl(schedule)"
+					:alt="`${decodeHtmlEntities(
+						schedule.title.rendered
+					)} : ${useDateString({
 						date: schedule.date,
 						format: 'YYYY/MM/DD ddd',
 					})}`"
