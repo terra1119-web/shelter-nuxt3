@@ -8,20 +8,36 @@
 	<footer
 		class="bg-surface-nuetral-secondary p-6 z-3 relative md:p-8 md:flex md:flex-row md:flex-wrap"
 	>
-		<figure class="md:order-2">
+		<figure class="md:order-2 md:w-[310px] md:shrink-0">
 			<NuxtLink
 				to="https://goo.gl/maps/7LnBL2g488abwDHMA"
 				target="_blank"
+				rel="noopener noreferrer"
 			>
-				<img src="/images/map.svg" alt="MAP" class="w-full" />
+				<img
+					src="/images/map.svg"
+					alt="SHeLTeR アクセスマップ"
+					width="310"
+					height="160"
+					loading="lazy"
+					decoding="async"
+					class="w-full aspect-[310/160] h-auto"
+				/>
 			</NuxtLink>
 		</figure>
 		<div class="mt-6 md:mt-0 md:order-1 md:flex-grow">
 			<figure>
-				<NuxtLink
-					:to="`/`"
-					class="block w-[77px] h-[20px] bg-[url('/images/logo.svg')]"
-				/>
+				<NuxtLink :to="`/`" class="inline-block">
+					<img
+						src="/images/logo.svg"
+						alt="SHeLTeR"
+						width="77"
+						height="20"
+						loading="lazy"
+						decoding="async"
+						class="w-[77px] h-[20px]"
+					/>
+				</NuxtLink>
 			</figure>
 			<ul>
 				<li
@@ -32,6 +48,11 @@
 					<NuxtLink
 						:to="link.to"
 						:target="link.target"
+						:rel="
+							link.target === '_blank'
+								? 'noopener noreferrer'
+								: undefined
+						"
 						class="flex items-center"
 					>
 						<FontAwesomeIcon

@@ -61,7 +61,11 @@
 		</header>
 
 		<ul class="md:grid gap-6 grid-cols-3">
-			<li v-for="blog in blogs" :key="blog.id" class="mt-6 md:mt-0">
+			<li
+				v-for="(blog, index) in blogs"
+				:key="blog.id"
+				class="mt-6 md:mt-0"
+			>
 				<Card
 					:url="`/blog/${useDateString({
 						date: blog.date,
@@ -75,6 +79,7 @@
 							format: 'YYYY/MM/DD',
 						})
 					"
+					:priority="index === 0"
 					size="pt-[61.875%] md:pt-[320px]"
 				/>
 			</li>

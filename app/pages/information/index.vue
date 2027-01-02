@@ -16,10 +16,6 @@
 		}
 	)
 
-	useHead({
-		title: `INFORMATION | SHeLTeR`,
-	})
-
 	const slides = computed<SlideItem[]>(() =>
 		(information.value?.acf?.information_image_field ?? []).map(
 			(field) => ({
@@ -27,6 +23,22 @@
 			})
 		)
 	)
+
+	const firstSlideImage = computed(() => slides.value[0]?.imagePath)
+
+	useHead(() => ({
+		title: `INFORMATION | SHeLTeR`,
+		link: firstSlideImage.value
+			? [
+					{
+						rel: 'preload',
+						as: 'image',
+						href: firstSlideImage.value,
+						fetchpriority: 'high',
+					},
+			  ]
+			: [],
+	}))
 </script>
 
 <template>
@@ -68,6 +80,11 @@
 					<NuxtLink
 						:to="link.to"
 						:target="link.target"
+						:rel="
+							link.target === '_blank'
+								? 'noopener noreferrer'
+								: undefined
+						"
 						class="flex items-center"
 					>
 						<FontAwesomeIcon
@@ -97,6 +114,7 @@
 				<iframe
 					class="block absolute left-0 top-0 w-full h-full z-10"
 					src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3241.7199225201102!2d139.33045597574596!3d35.659271531179996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60191e78440d1a87%3A0x47730680edb567bb!2zU0hlTFRlUiDjgrfjgqfjg6vjgr_jg7w!5e0!3m2!1sja!2sjp!4v1684334373817!5m2!1sja!2sjp"
+					title="SHeLTeR アクセスマップ"
 					width="100%"
 					height="100%"
 					style="border: 0"

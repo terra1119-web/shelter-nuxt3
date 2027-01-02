@@ -24,6 +24,8 @@
 				<img
 					src="/images/logo.svg"
 					alt="SHeLTeR"
+					width="77"
+					height="20"
 					class="w-[77px] h-[20px]"
 				/>
 			</NuxtLink>
@@ -32,7 +34,15 @@
 		<nav class="hidden md:block">
 			<ul class="flex gap-10 text-xl">
 				<li v-for="item in NAV_ITEMS" :key="item.to">
-					<NuxtLink :to="item.to" :target="item.target">
+					<NuxtLink
+						:to="item.to"
+						:target="item.target"
+						:rel="
+							item.target === '_blank'
+								? 'noopener noreferrer'
+								: undefined
+						"
+					>
 						{{ item.label }}
 					</NuxtLink>
 				</li>
@@ -62,6 +72,11 @@
 					<NuxtLink
 						:to="item.to"
 						:target="item.target"
+						:rel="
+							item.target === '_blank'
+								? 'noopener noreferrer'
+								: undefined
+						"
 						class="block pt-4 pb-4"
 					>
 						{{ item.label }}
