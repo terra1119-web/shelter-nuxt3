@@ -1,18 +1,16 @@
 <script setup lang="ts">
+	import { NAV_ITEMS } from '~/constants/site'
+
 	const route = useRoute()
 	const scrollState = useScroll()
+	const isMenuOpen = useMenuOpen()
 
-	const tagName = computed(() => {
-		const tagName: string = route.path === '/' ? 'h1' : 'figure'
-		return tagName
-	})
+	const tagName = computed(() => (route.path === '/' ? 'h1' : 'figure'))
 
-	const isScrollDown = computed(() => {
-		return scrollState.isDown.value
-	})
+	const isScrollDown = computed(() => scrollState.isDown.value)
 
 	const onMenuClick = () => {
-		useMenuOpen.value = !useMenuOpen.value
+		isMenuOpen.value = !isMenuOpen.value
 	}
 </script>
 
@@ -33,29 +31,17 @@
 
 		<nav class="hidden md:block">
 			<ul class="flex gap-10 text-xl">
-				<li>
-					<NuxtLink :to="`/`">TOP</NuxtLink>
-				</li>
-				<li>
-					<NuxtLink :to="`/schedule/`">SCHEDULE</NuxtLink>
-				</li>
-				<li>
-					<NuxtLink to="https://store.at-shelter.com/" target="_blank"
-						>STORE</NuxtLink
-					>
-				</li>
-				<li>
-					<NuxtLink :to="`/information/`">INFORMATION</NuxtLink>
-				</li>
-				<li>
-					<NuxtLink :to="`/blog/`">BLOG</NuxtLink>
+				<li v-for="item in NAV_ITEMS" :key="item.to">
+					<NuxtLink :to="item.to" :target="item.target">
+						{{ item.label }}
+					</NuxtLink>
 				</li>
 			</ul>
 		</nav>
 
 		<nav
 			:class="[
-				useMenuOpen
+				isMenuOpen
 					? [
 							'block',
 							'fixed',
@@ -72,31 +58,14 @@
 			]"
 		>
 			<ul class="text-xl">
-				<li>
-					<NuxtLink :to="`/`" class="block pt-4 pb-4">TOP</NuxtLink>
-				</li>
-				<li>
-					<NuxtLink :to="`/schedule/`" class="block pt-4 pb-4"
-						>SCHEDULE</NuxtLink
-					>
-				</li>
-				<li>
+				<li v-for="item in NAV_ITEMS" :key="item.to">
 					<NuxtLink
-						to="https://store.at-shelter.com/"
+						:to="item.to"
+						:target="item.target"
 						class="block pt-4 pb-4"
-						target="_blank"
-						>STORE</NuxtLink
 					>
-				</li>
-				<li>
-					<NuxtLink :to="`/information/`" class="block pt-4 pb-4"
-						>INFORMATION</NuxtLink
-					>
-				</li>
-				<li>
-					<NuxtLink :to="`/blog/`" class="block pt-4 pb-4"
-						>BLOG</NuxtLink
-					>
+						{{ item.label }}
+					</NuxtLink>
 				</li>
 			</ul>
 		</nav>

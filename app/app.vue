@@ -9,16 +9,17 @@
 
 	const currentBreakpoint = useBreakpoints(breakpointsTailwind)
 	const route = useRoute()
+	const isMenuOpen = useMenuOpen()
 
 	watch(
 		() => route.path,
 		() => {
-			useMenuOpen.value = false
+			isMenuOpen.value = false
 		}
 	)
 
 	watchEffect(() => {
 		if (currentBreakpoint.between('md', '2xl').value)
-			useMenuOpen.value = false
+			isMenuOpen.value = false
 	})
 </script>

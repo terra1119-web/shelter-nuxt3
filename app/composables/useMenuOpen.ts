@@ -1,1 +1,1 @@
-export const useMenuOpen = ref(false)
+export const useMenuOpen = () => useState<boolean>('menu-open', () => false)

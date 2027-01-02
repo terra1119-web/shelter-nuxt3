@@ -1,15 +1,20 @@
 <script setup lang="ts">
+	import { STORE_URL } from '~/constants/site'
+	import type { SlideItem } from '~/types/ui'
+	import type { WpBlogPost, WpTopPage } from '~/types/wordpress'
+	import { getFeaturedMediaUrl } from '~/utils/wordpress'
+
 	const config = useRuntimeConfig()
 	const apiBase = config.public.apiBase
 
 	const [{ data: schedules }, { data: blogs }] = await Promise.all([
-		useFetch<any>(`/pages/2`, {
+		useFetch<WpTopPage>(`/pages/2`, {
 			baseURL: apiBase,
 			params: {
 				_embed: true,
 			},
 		}),
-		useFetch<any>(`/blog`, {
+		useFetch<WpBlogPost[]>(`/blog`, {
 			baseURL: apiBase,
 			params: {
 				_embed: true,
@@ -18,10 +23,8 @@
 		}),
 	])
 
-	const slides: any = ref([])
-	const topImageFields = schedules.value?.acf?.top_image_field
-	topImageFields?.forEach((field: any) => {
-		slides.value.push({
+	const slides = computed<SlideItem[]>(() =>
+		(schedules.value?.acf?.top_image_field ?? []).map((field) => ({
 			url: `/schedule/${useDateString({
 				date: field.top_image_field_date,
 				format: 'YYYYMMDD',
@@ -32,20 +35,21 @@
 				date: field.top_image_field_date,
 				format: 'YYYY/MM/DD ddd',
 			}),
-		})
-	})
+		}))
+	)
 
-	const topBannerImage = schedules.value?.acf?.top_banner_image
-	const topBannerUrl = schedules.value?.acf?.top_banner_url
-	const topStoreItems = schedules.value?.acf?.store_item
+	const topBannerImage = computed(
+		() => schedules.value?.acf?.top_banner_image
+	)
+	const topBannerUrl = computed(() => schedules.value?.acf?.top_banner_url)
+	const topStoreItems = computed(() => schedules.value?.acf?.store_item)
 
 	const onScheduleClick = () => {
 		navigateTo('/schedule/')
 	}
 
 	const onStoreClick = () => {
-		const url = 'https://store.at-shelter.com/'
-		window.open(url)
+		window.open(STORE_URL)
 	}
 
 	const onBlogClick = () => {
@@ -129,8 +133,8 @@
 
 		<ul class="md:grid gap-6 grid-cols-3">
 			<li
-				v-for="(blog, index) in blogs"
-				:key="index"
+				v-for="blog in blogs"
+				:key="blog.id"
 				class="mt-6 md:mt-8 relative"
 			>
 				<Card
@@ -138,7 +142,7 @@
 						date: blog.date,
 						format: 'YYYYMMDD',
 					})}/`"
-					:image="blog._embedded?.['wp:featuredmedia']?.[0]?.source_url"
+					:image="getFeaturedMediaUrl(blog)"
 					:title="blog.title.rendered"
 					:date="
 						useDateString({

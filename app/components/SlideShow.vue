@@ -1,14 +1,8 @@
 <script setup lang="ts">
-	type Slide = {
-		url?: string
-		imagePath: string
-		title?: string
-		date?: string
-		size?: string
-	}
+	import type { SlideItem } from '~/types/ui'
 
 	type Props = {
-		slides: Slide[]
+		slides: SlideItem[]
 		size: string
 	}
 
@@ -23,7 +17,6 @@
 			v-for="(slide, i) in slides"
 			:key="slide.date || i"
 			class="absolute left-0 top-0 w-full opacity-0 z-[0] animate-[fade]"
-			:class="``"
 			:style="{
 				'animation-iteration-count': 'infinite',
 				'animation-delay': `${i * fadeSecondTime}s`,

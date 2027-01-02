@@ -1,29 +1,32 @@
 <script setup lang="ts">
+	import { INFORMATION_CONTACT_LINKS } from '~/constants/site'
+	import type { SlideItem } from '~/types/ui'
+	import type { WpInformationPage } from '~/types/wordpress'
+
 	const config = useRuntimeConfig()
 	const apiBase = config.public.apiBase
 
-	const { data: information } = await useFetch<any>(`/pages/4`, {
-		baseURL: apiBase,
-		params: {
-			_embed: true,
-		},
-	})
+	const { data: information } = await useFetch<WpInformationPage>(
+		`/pages/4`,
+		{
+			baseURL: apiBase,
+			params: {
+				_embed: true,
+			},
+		}
+	)
 
 	useHead({
 		title: `INFORMATION | SHeLTeR`,
 	})
 
-	const slides: any = ref([])
-	const informationImageFields: any =
-		information.value?.acf?.information_image_field
-
-	if (informationImageFields) {
-		informationImageFields.forEach((field: any) => {
-			slides.value.push({
+	const slides = computed<SlideItem[]>(() =>
+		(information.value?.acf?.information_image_field ?? []).map(
+			(field) => ({
 				imagePath: field.information_image,
 			})
-		})
-	}
+		)
+	)
 </script>
 
 <template>
@@ -57,66 +60,21 @@
 				#192-0071
 			</p>
 			<ul>
-				<li class="mt-6 md:mt-8">
-					<NuxtLink to="tel:0426253213" class="flex items-center">
-						<FontAwesomeIcon
-							icon="fa-solid fa-phone"
-							class="text-2xl mr-4"
-						/>
-						<span class="text-xl">042-625-3213</span>
-					</NuxtLink>
-				</li>
-				<li class="mt-4">
+				<li
+					v-for="(link, index) in INFORMATION_CONTACT_LINKS"
+					:key="link.to"
+					:class="index === 0 ? 'mt-6 md:mt-8' : 'mt-4'"
+				>
 					<NuxtLink
-						to="https://www.at-shelter.com/"
-						target="_blank"
+						:to="link.to"
+						:target="link.target"
 						class="flex items-center"
 					>
 						<FontAwesomeIcon
-							icon="fa-solid fa-house"
+							:icon="link.icon"
 							class="text-2xl mr-4"
 						/>
-						<span class="text-xl">https://www.at-shelter.com/</span>
-					</NuxtLink>
-				</li>
-				<li class="mt-4">
-					<NuxtLink
-						to="m&#97;i&#108;t&#111;:&#106;&#97;&#109;&#98;&#111;@&#97;&#116;&#45;&#115;&#104;&#101;l&#116;&#101;&#114;&#46;&#99;&#111;&#109;"
-						class="flex items-center"
-					>
-						<FontAwesomeIcon
-							icon="fa-regular fa-envelope"
-							class="text-2xl mr-4"
-						/>
-						<span class="text-xl"
-							>&#106;&#97;&#109;&#98;&#111;@&#97;&#116;&#45;&#115;&#104;&#101;l&#116;&#101;&#114;&#46;&#99;&#111;&#109;</span
-						>
-					</NuxtLink>
-				</li>
-				<li class="mt-4">
-					<NuxtLink
-						to="https://www.instagram.com/shelter_japan/"
-						target="_blank"
-						class="flex items-center"
-					>
-						<FontAwesomeIcon
-							icon="fa-brands fa-instagram"
-							class="text-2xl mr-4"
-						/>
-						<span class="text-xl">Instagram</span>
-					</NuxtLink>
-				</li>
-				<li class="mt-4">
-					<NuxtLink
-						to="https://www.facebook.com/pages/SHeLTeR/136886743120572"
-						target="_blank"
-						class="flex items-center"
-					>
-						<FontAwesomeIcon
-							icon="fa-brands fa-facebook-f"
-							class="text-2xl mr-4"
-						/>
-						<span class="text-xl">facebook page</span>
+						<span class="text-xl">{{ link.label }}</span>
 					</NuxtLink>
 				</li>
 			</ul>

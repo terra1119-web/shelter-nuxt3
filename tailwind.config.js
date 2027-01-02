@@ -21,17 +21,17 @@ const extractTokenItems = (tokens, targetKey, targetValue) => {
 	return result
 }
 
-const colotTokens = extractTokenItems(tokens, 'type', 'color')
+const colorTokens = extractTokenItems(tokens, 'type', 'color')
 
 const colors = {
-	...colotTokens,
+	...colorTokens,
 	transparent: 'transparent',
 	current: 'currentColor',
 	inherit: 'inherit',
 }
 
 /** @type {import('tailwindcss').Config} */
-module.exports = {
+export default {
 	content: [
 		'./app/*.vue',
 		'./app/components/**/*.vue',

@@ -1,6 +1,8 @@
 <script setup lang="ts">
-	const route = useRoute()
-	const blogs = await useSinglePost({ postType: 'blog' })
+	import type { WpBlogPost } from '~/types/wordpress'
+	import { getFeaturedMediaUrl } from '~/utils/wordpress'
+
+	const blogs = await useSinglePost<WpBlogPost>({ postType: 'blog' })
 
 	const currentBlog = blogs.value?.[0]
 	if (!currentBlog) {
@@ -10,32 +12,7 @@
 		})
 	}
 
-	useHead({
-		title: `${currentBlog.title.rendered} - ${useDateString({
-			date: currentBlog.date,
-			format: 'YYYY/MM/DD',
-		})} | SHeLTeR`,
-		meta: [
-			{
-				property: 'og:title',
-				content: `${currentBlog.title.rendered} - ${useDateString({
-					date: currentBlog.date,
-					format: 'YYYY/MM/DD',
-				})} | SHeLTeR`,
-			},
-			{
-				property: 'og:image',
-				content: `${
-					currentBlog._embedded?.['wp:featuredmedia']?.[0]
-						?.source_url ?? '/images/noimage.gif'
-				}`,
-			},
-			{
-				property: 'og:url',
-				content: `https://www.at-shelter.com${route.path}`,
-			},
-		],
-	})
+	usePostHead(currentBlog)
 </script>
 
 <template>
@@ -44,14 +21,8 @@
 		:key="index"
 		class="pb-8 md:pb-10 md:max-w-5xl md:mx-auto"
 	>
-		<figure
-			v-if="blog._embedded?.['wp:featuredmedia']?.[0]?.source_url"
-			class="mt-6 md:mt-10"
-		>
-			<img
-				:src="blog._embedded['wp:featuredmedia'][0].source_url"
-				class="w-full"
-			/>
+		<figure v-if="getFeaturedMediaUrl(blog)" class="mt-6 md:mt-10">
+			<img :src="getFeaturedMediaUrl(blog)" class="w-full" />
 		</figure>
 
 		<header class="mt-6 md:mt-8 mb-6 md:mb-8 px-6 md:px-0">
