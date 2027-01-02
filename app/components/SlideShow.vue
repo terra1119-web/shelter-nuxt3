@@ -1,10 +1,10 @@
 <script setup lang="ts">
 	type Slide = {
-		url: string
+		url?: string
 		imagePath: string
-		title: string
-		date: string
-		size: string
+		title?: string
+		date?: string
+		size?: string
 	}
 
 	type Props = {
@@ -21,7 +21,7 @@
 	<div class="relative h-0" :class="size">
 		<div
 			v-for="(slide, i) in slides"
-			:key="slide.date"
+			:key="slide.date || i"
 			class="absolute left-0 top-0 w-full opacity-0 z-[0] animate-[fade]"
 			:class="``"
 			:style="{
