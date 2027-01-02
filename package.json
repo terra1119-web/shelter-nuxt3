@@ -7,7 +7,7 @@
     "generate": "nuxi generate",
     "preview": "nuxi preview",
     "typecheck": "nuxi typecheck",
-    "lint": "eslint \"app/**/*.{ts,vue}\"",
+    "lint": "eslint \"app/**/*.{ts,vue}\" \"tests/**/*.ts\"",
     "test": "vitest run",
     "style-dictionary:build": "npx style-dictionary build -c ./style-dictionary-config.json",
     "token-transformer": "npx token-transformer ./tokens.json ./tokens/SHeLTeR-alias.json global,SHeLTeR-alias"

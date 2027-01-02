@@ -9,7 +9,7 @@ describe('decodeHtmlEntities', () => {
 	it('10進・16進数値文字参照をデコードする', () => {
 		expect(
 			decodeHtmlEntities('&#8220;REST&#8221; Akaki Nampei Installation')
-		).toBe('\u201cREST\u201d Akaki Nampei Installation')
+		).toBe('\u201CREST\u201D Akaki Nampei Installation')
 		expect(decodeHtmlEntities('2026&#x2F;10&#x2F;30')).toBe('2026/10/30')
 	})
 
@@ -19,7 +19,7 @@ describe('decodeHtmlEntities', () => {
 				'A &amp; B &lt;tag&gt; &quot;q&quot; &apos;s&apos; &ndash; &mdash; &lsquo;x&rsquo; &ldquo;y&rdquo; &hellip; &copy;&nbsp;2027'
 			)
 		).toBe(
-			'A & B <tag> "q" \'s\' \u2013 \u2014 \u2018x\u2019 \u201cy\u201d \u2026 \u00a9\u00a02027'
+			'A & B <tag> "q" \'s\' \u2013 \u2014 \u2018x\u2019 \u201Cy\u201D \u2026 \u00A9\u00A02027'
 		)
 	})
 
@@ -62,7 +62,8 @@ describe('getFeaturedMediaUrl', () => {
 
 describe('stripAttachmentParagraph', () => {
 	it('先頭のattachment段落のみを除去する（WordPressの改行区切りHTML）', () => {
-		const html = '<p class="attachment"><a href="#">img</a></p>\n<p>本文</p>'
+		const html =
+			'<p class="attachment"><a href="#">img</a></p>\n<p>本文</p>'
 		expect(stripAttachmentParagraph(html)).toBe('\n<p>本文</p>')
 	})
 
