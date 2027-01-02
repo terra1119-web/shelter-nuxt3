@@ -38,6 +38,21 @@
 		}))
 	)
 
+	const firstSlideImage = computed(() => slides.value[0]?.imagePath)
+
+	useHead(() => ({
+		link: firstSlideImage.value
+			? [
+					{
+						rel: 'preload',
+						as: 'image',
+						href: firstSlideImage.value,
+						fetchpriority: 'high',
+					},
+			  ]
+			: [],
+	}))
+
 	const topBannerImage = computed(
 		() => schedules.value?.acf?.top_banner_image
 	)
@@ -49,7 +64,7 @@
 	}
 
 	const onStoreClick = () => {
-		window.open(STORE_URL)
+		window.open(STORE_URL, '_blank', 'noopener,noreferrer')
 	}
 
 	const onBlogClick = () => {
@@ -90,7 +105,13 @@
 			class="block transition-all duration-300 ease-out hover:opacity-80"
 		>
 			<figure>
-				<img :src="topBannerImage" alt="" class="w-full" />
+				<img
+					:src="topBannerImage"
+					alt="SHeLTeR お知らせ"
+					loading="lazy"
+					decoding="async"
+					class="w-full"
+				/>
 			</figure>
 		</NuxtLink>
 	</div>
@@ -172,7 +193,11 @@
 				<img
 					src="/images/top_image.jpg"
 					alt="Image shot at SHeLTeR"
-					class="w-full"
+					width="580"
+					height="580"
+					loading="lazy"
+					decoding="async"
+					class="w-full h-auto"
 				/>
 			</figure>
 

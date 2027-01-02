@@ -54,10 +54,13 @@ export default defineNuxtConfig({
 	app: {
 		head: {
 			charset: 'utf-8',
-			viewport:
-				'width=device-width, user-scalable=no, minimum-scale=1, maximum-scale=1',
+			viewport: 'width=device-width, initial-scale=1',
 			title: 'SHeLTeR | 純度の高い音質と美味しいお酒を提供している八王子のDJバー',
 			link: [
+				{
+					rel: 'preconnect',
+					href: 'https://at-shelter.lolipop.jp',
+				},
 				{
 					rel: 'icon',
 					href: '/images/favicon.ico',
