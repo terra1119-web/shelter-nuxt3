@@ -1,6 +1,6 @@
 import { FALLBACK_IMAGE, SITE_URL } from '~/constants/site'
 import type { WpEmbedded, WpRendered } from '~/types/wordpress'
-import { getFeaturedMediaUrl } from '~/utils/wordpress'
+import { decodeHtmlEntities, getFeaturedMediaUrl } from '~/utils/wordpress'
 
 type HeadMetaItem =
 	| { property: string; content: string }
@@ -15,10 +15,12 @@ export const usePostHead = (
 	options: { noindex?: boolean } = {}
 ) => {
 	const route = useRoute()
-	const title = `${post.title.rendered} - ${useDateString({
-		date: post.date,
-		format: 'YYYY/MM/DD',
-	})} | SHeLTeR`
+	const title = `${decodeHtmlEntities(post.title.rendered)} - ${useDateString(
+		{
+			date: post.date,
+			format: 'YYYY/MM/DD',
+		}
+	)} | SHeLTeR`
 
 	const meta: HeadMetaItem[] = [
 		{

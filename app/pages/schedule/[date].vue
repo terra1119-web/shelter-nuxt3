@@ -1,6 +1,6 @@
 <script setup lang="ts">
 	import type { WpSchedulePost } from '~/types/wordpress'
-	import { getFeaturedMediaUrl } from '~/utils/wordpress'
+	import { decodeHtmlEntities, getFeaturedMediaUrl } from '~/utils/wordpress'
 
 	const router = useRouter()
 	const schedules = await useSinglePost<WpSchedulePost>()
@@ -19,13 +19,16 @@
 		currentSchedule.acf?.party_profile_field
 	)
 
-	const onClick = (date: string) => {
-		router.push(
+	const onClick = async (date: string) => {
+		await router.push(
 			`/schedule/${useDateString({
 				date,
 				format: 'YYYYMMDD',
 			})}/`
 		)
+		if (import.meta.client) {
+			window.scrollTo(0, 0)
+		}
 	}
 </script>
 
@@ -46,7 +49,9 @@
 			<figure v-if="getFeaturedMediaUrl(schedule)" class="mt-6 md:mt-10">
 				<img
 					:src="getFeaturedMediaUrl(schedule)"
-					:alt="`${schedule.title.rendered} : ${useDateString({
+					:alt="`${decodeHtmlEntities(
+						schedule.title.rendered
+					)} : ${useDateString({
 						date: schedule.date,
 						format: 'YYYY/MM/DD ddd',
 					})}`"

@@ -71,7 +71,12 @@
 		</nav>
 
 		<div class="md:hidden absolute left-6">
-			<button @click="onMenuClick">
+			<button
+				type="button"
+				:aria-label="isMenuOpen ? 'メニューを閉じる' : 'メニューを開く'"
+				:aria-expanded="isMenuOpen"
+				@click="onMenuClick"
+			>
 				<FontAwesomeIcon icon="fa-solid fa-bars" />
 			</button>
 		</div>

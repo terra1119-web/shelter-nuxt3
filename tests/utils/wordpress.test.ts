@@ -1,5 +1,40 @@
 import { describe, expect, it } from 'vitest'
-import { getFeaturedMediaUrl, stripAttachmentParagraph } from '~/utils/wordpress'
+import {
+	decodeHtmlEntities,
+	getFeaturedMediaUrl,
+	stripAttachmentParagraph,
+} from '~/utils/wordpress'
+
+describe('decodeHtmlEntities', () => {
+	it('10進・16進数値文字参照をデコードする', () => {
+		expect(
+			decodeHtmlEntities('&#8220;REST&#8221; Akaki Nampei Installation')
+		).toBe('\u201cREST\u201d Akaki Nampei Installation')
+		expect(decodeHtmlEntities('2026&#x2F;10&#x2F;30')).toBe('2026/10/30')
+	})
+
+	it('主要名前付き参照をデコードする', () => {
+		expect(
+			decodeHtmlEntities(
+				'A &amp; B &lt;tag&gt; &quot;q&quot; &apos;s&apos; &ndash; &mdash; &lsquo;x&rsquo; &ldquo;y&rdquo; &hellip; &copy;&nbsp;2027'
+			)
+		).toBe(
+			'A & B <tag> "q" \'s\' \u2013 \u2014 \u2018x\u2019 \u201cy\u201d \u2026 \u00a9\u00a02027'
+		)
+	})
+
+	it('単一パス処理で二重デコードしない', () => {
+		expect(decodeHtmlEntities('&amp;#8220;REST&amp;#8221;')).toBe(
+			'&#8220;REST&#8221;'
+		)
+	})
+
+	it('未定義のエンティティや不正なコードポイントはそのまま残す', () => {
+		expect(decodeHtmlEntities('&unknown; &#99999999;')).toBe(
+			'&unknown; &#99999999;'
+		)
+	})
+})
 
 describe('getFeaturedMediaUrl', () => {
 	it('source_urlが存在する場合はその値を返す', () => {
